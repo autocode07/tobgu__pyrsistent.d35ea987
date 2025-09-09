@@ -1,0 +1,11 @@
+*.pyc
+*#
+*.so
+*~
+build/
+pyrsistent.egg-info/
+dist/
+.idea
+.tox
+README.html
+.hypothesis
