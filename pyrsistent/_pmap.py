@@ -278,6 +278,9 @@ class PMap(object):
             kv = (key, val)
             index, bucket = PMap._get_bucket(self._buckets_evolver, key)
             if bucket:
+                self._buckets_evolver[index] = [kv]
+                self._size += 1
+            else:
                 for k, v in bucket:
                     if k == key:
                         if v is not val:
@@ -289,9 +292,6 @@ class PMap(object):
                 new_bucket = [kv]
                 new_bucket.extend(bucket)
                 self._buckets_evolver[index] = new_bucket
-                self._size += 1
-            else:
-                self._buckets_evolver[index] = [kv]
                 self._size += 1
 
             return self
