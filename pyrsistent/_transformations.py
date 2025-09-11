@@ -80,7 +80,6 @@ def _get_keys_and_values(structure, key_spec):
 
 
 def _update_structure(structure, kvs, path, command):
-    e = structure.evolver()
     for k, v in kvs:
         if not path and command is discard:
             discard(e, k)
