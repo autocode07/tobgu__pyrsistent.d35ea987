@@ -61,14 +61,7 @@ def _items(structure):
 
 
 def _get(structure, key, default):
-    try:
-        if hasattr(structure, '__getitem__'):
-            return structure[key]
-
-        return getattr(structure, key)
-
-    except (IndexError, KeyError):
-        return default
+    pass
 
 
 def _get_keys_and_values(structure, key_spec):
