@@ -77,12 +77,6 @@ class PClass(CheckedType):
         if args:
             kwargs[args[0]] = args[1]
 
-        for key in self._pclass_fields:
-            if key not in kwargs:
-                value = getattr(self, key, _MISSING_VALUE)
-                if value is not _MISSING_VALUE:
-                    kwargs[key] = value
-
         return self.__class__(**kwargs)
 
     @classmethod
