@@ -213,9 +213,6 @@ class PMap(object):
         pmap({'a': 1})
         """
         evolver = self.evolver()
-        for map in maps:
-            for key, value in map.items():
-                evolver.set(key, update_fn(evolver[key], value) if key in evolver else value)
 
         return evolver.persistent()
 
