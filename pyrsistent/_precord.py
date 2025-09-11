@@ -73,7 +73,7 @@ class PRecord(PMap, CheckedType):
                                  ', '.join('{0}={1}'.format(k, repr(v)) for k, v in self.items()))
 
     @classmethod
-    def create(cls, kwargs):
+    def create(cls, kwargs, _factory_fields=None):
         """
         Factory method. Will create a new PRecord of the current type and assign the values
         specified in kwargs.
@@ -81,7 +81,7 @@ class PRecord(PMap, CheckedType):
         if isinstance(kwargs, cls):
             return kwargs
 
-        return cls(**kwargs)
+        return cls(_factory_fields=_factory_fields, **kwargs)
 
     def __reduce__(self):
         # Pickling support
@@ -147,4 +147,3 @@ class _PRecordEvolver(PMap._Evolver):
         check_global_invariants(result, cls._precord_invariants)
 
         return result
-
