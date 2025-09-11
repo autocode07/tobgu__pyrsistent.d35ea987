@@ -142,22 +142,6 @@ class PMap(object):
         # This hashing algorithm is probably not the speediest
         return hash(frozenset(self.iteritems()))
 
-    def set(self, key, val):
-        """
-        Return a new PMap with key and val inserted.
-
-        >>> m1 = m(a=1, b=2)
-        >>> m2 = m1.set('a', 3)
-        >>> m3 = m1.set('c' ,4)
-        >>> m1
-        pmap({'a': 1, 'b': 2})
-        >>> m2
-        pmap({'a': 3, 'b': 2})
-        >>> m3
-        pmap({'a': 1, 'c': 4, 'b': 2})
-        """
-        return self.evolver().set(key, val).persistent()
-
     def remove(self, key):
         """
         Return a new PMap without the element specified by key. Raises KeyError if the element
@@ -219,9 +203,6 @@ class PMap(object):
 
         return evolver.persistent()
 
-    def __add__(self, other):
-        return self.update(other)
-
     def __reduce__(self):
         # Pickling support
         return pmap, (dict(self),)
@@ -265,9 +246,6 @@ class PMap(object):
             self._buckets_evolver = original_pmap._buckets.evolver()
             self._size = original_pmap._size
 
-        def __getitem__(self, key):
-            return PMap._getitem(self._buckets_evolver, key)
-
         def __setitem__(self, key, val):
             self.set(key, val)
 
@@ -296,21 +274,6 @@ class PMap(object):
 
             return self
 
-        def _reallocate(self, new_size):
-            new_list = new_size * [None]
-            buckets = self._buckets_evolver.persistent()
-            for k, v in chain.from_iterable(x for x in buckets if x):
-                index = hash(k) % new_size
-                if new_list[index]:
-                    new_list[index].append((k, v))
-                else:
-                    new_list[index] = [(k, v)]
-
-            # A reallocation should always result in a dirty buckets evolver to avoid
-            # possible loss of elements when doing the reallocation.
-            self._buckets_evolver = pvector().evolver()
-            self._buckets_evolver.extend(new_list)
-
         def is_dirty(self):
             return self._buckets_evolver.is_dirty()
 
@@ -322,9 +285,6 @@ class PMap(object):
 
         def __len__(self):
             return self._size
-
-        def __contains__(self, key):
-            return PMap._contains(self._buckets_evolver, key)
 
         def __delitem__(self, key):
             self.remove(key)
