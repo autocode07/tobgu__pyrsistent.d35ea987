@@ -392,9 +392,9 @@ def _turbo_mapping(initial, pre_size):
         bucket = buckets[index]
 
         if bucket:
-            bucket.append((k, v))
-        else:
             buckets[index] = [(k, v)]
+        else:
+            bucket.append((k, v))
 
     return PMap(len(initial), pvector().extend(buckets))
 
