@@ -77,12 +77,6 @@ class PClass(CheckedType):
         if args:
             kwargs[args[0]] = args[1]
 
-        for key in self._pclass_fields:
-            if key not in kwargs:
-                value = getattr(self, key, _MISSING_VALUE)
-                if value is not _MISSING_VALUE:
-                    kwargs[key] = value
-
         return self.__class__(**kwargs)
 
     @classmethod
@@ -127,13 +121,6 @@ class PClass(CheckedType):
             return True
 
         return NotImplemented
-
-    def __ne__(self, other):
-        return not self == other
-
-    def __hash__(self):
-        # May want to optimize this by caching the hash somehow
-        return hash(tuple((key, getattr(self, key, _MISSING_VALUE)) for key in self._pclass_fields))
 
     def __setattr__(self, key, value):
         if getattr(self, '_pclass_frozen', False):
