@@ -86,7 +86,7 @@ class PClass(CheckedType):
         return self.__class__(**kwargs)
 
     @classmethod
-    def create(cls, kwargs):
+    def create(cls, kwargs, _factory_fields=None):
         """
         Factory method. Will create a new PClass of the current type and assign the values
         specified in kwargs.
@@ -94,7 +94,7 @@ class PClass(CheckedType):
         if isinstance(kwargs, cls):
             return kwargs
 
-        return cls(**kwargs)
+        return cls(_factory_fields=_factory_fields, **kwargs)
 
     def serialize(self, format=None):
         """
