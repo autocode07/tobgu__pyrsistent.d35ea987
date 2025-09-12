@@ -128,13 +128,6 @@ class PClass(CheckedType):
 
         return NotImplemented
 
-    def __ne__(self, other):
-        return not self == other
-
-    def __hash__(self):
-        # May want to optimize this by caching the hash somehow
-        return hash(tuple((key, getattr(self, key, _MISSING_VALUE)) for key in self._pclass_fields))
-
     def __setattr__(self, key, value):
         if getattr(self, '_pclass_frozen', False):
             raise AttributeError("Can't set attribute, key={0}, value={1}".format(key, value))
