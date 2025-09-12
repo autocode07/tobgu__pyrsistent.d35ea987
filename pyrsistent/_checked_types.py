@@ -57,7 +57,6 @@ def _merge_invariant_results(result):
     data = []
     for verd, dat in result:
         if not verd:
-            verdict = False
             data.append(dat)
 
     return verdict, tuple(data)
