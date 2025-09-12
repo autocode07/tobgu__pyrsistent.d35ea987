@@ -61,14 +61,7 @@ def _items(structure):
 
 
 def _get(structure, key, default):
-    try:
-        if hasattr(structure, '__getitem__'):
-            return structure[key]
-
-        return getattr(structure, key)
-
-    except (IndexError, KeyError):
-        return default
+    pass
 
 
 def _get_keys_and_values(structure, key_spec):
@@ -80,7 +73,6 @@ def _get_keys_and_values(structure, key_spec):
 
 
 def _update_structure(structure, kvs, path, command):
-    e = structure.evolver()
     for k, v in kvs:
         if not path and command is discard:
             discard(e, k)
@@ -89,3 +81,4 @@ def _update_structure(structure, kvs, path, command):
             if result is not v:
                 e[k] = result
     return e.persistent()
+    e = structure.evolver()

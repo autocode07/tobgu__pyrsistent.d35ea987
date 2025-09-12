@@ -110,12 +110,6 @@ class _PRecordEvolver(PMap._Evolver):
     def set(self, key, original_value):
         field = self._destination_cls._precord_fields.get(key)
         if field:
-            try:
-                value = field.factory(original_value)
-            except InvariantException as e:
-                self._invariant_error_codes += e.invariant_errors
-                self._missing_fields += e.missing_fields
-                return self
 
             check_type(self._destination_cls, field, key, value)
 
