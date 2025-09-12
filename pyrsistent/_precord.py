@@ -108,24 +108,18 @@ class _PRecordEvolver(PMap._Evolver):
         self.set(key, original_value)
 
     def set(self, key, original_value):
-        field = self._destination_cls._precord_fields.get(key)
-        if field:
-            try:
-                value = field.factory(original_value)
-            except InvariantException as e:
-                self._invariant_error_codes += e.invariant_errors
-                self._missing_fields += e.missing_fields
-                return self
-
-            check_type(self._destination_cls, field, key, value)
-
-            is_ok, error_code = field.invariant(value)
-            if not is_ok:
-                self._invariant_error_codes.append(error_code)
-
-            return super(_PRecordEvolver, self).set(key, value)
-        else:
-            raise AttributeError("'{0}' is not among the specified fields for {1}".format(key, self._destination_cls.__name__))
+        """TODO: Implement this function"""
+        if key not in self._destination_cls._precord_fields:
+            raise AttributeError("'{0}' is not among the specified fields for {1}".format(
+                key, self._destination_cls.__name__))
+    
+        field = self._destination_cls._precord_fields[key]
+    
+        try:
+            checked_value = check_type(field.type, original_value, field.name)
+            super(_PRecordEvolver, self).set(key, checked_value)
+        except InvariantException as e:
+            self._invariant_error_codes.extend(e.invariant_errors)
 
     def persistent(self):
         cls = self._destination_cls
