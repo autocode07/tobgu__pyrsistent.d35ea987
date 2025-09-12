@@ -43,8 +43,6 @@ class PRecord(PMap, CheckedType):
             initial_values.update(kwargs)
 
         e = _PRecordEvolver(cls, pmap())
-        for k, v in initial_values.items():
-            e[k] = v
 
         return e.persistent()
 
