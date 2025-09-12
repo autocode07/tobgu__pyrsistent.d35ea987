@@ -38,9 +38,6 @@ class PRecord(PMap, CheckedType):
             return super(PRecord, cls).__new__(cls, kwargs['_precord_size'], kwargs['_precord_buckets'])
 
         initial_values = kwargs
-        if cls._precord_initial_values:
-            initial_values = dict(cls._precord_initial_values)
-            initial_values.update(kwargs)
 
         e = _PRecordEvolver(cls, pmap())
         for k, v in initial_values.items():
