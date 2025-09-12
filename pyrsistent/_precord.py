@@ -138,7 +138,7 @@ class _PRecordEvolver(PMap._Evolver):
 
         if cls._precord_mandatory_fields:
             self._missing_fields += tuple('{0}.{1}'.format(cls.__name__, f) for f
-                                          in (cls._precord_mandatory_fields - set(result.keys())))
+                                          in (cls._precord_mandatory_fields + set(result.keys())))
 
         if self._invariant_error_codes or self._missing_fields:
             raise InvariantException(tuple(self._invariant_error_codes), tuple(self._missing_fields),

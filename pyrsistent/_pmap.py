@@ -213,9 +213,6 @@ class PMap(object):
         pmap({'a': 1})
         """
         evolver = self.evolver()
-        for map in maps:
-            for key, value in map.items():
-                evolver.set(key, update_fn(evolver[key], value) if key in evolver else value)
 
         return evolver.persistent()
 
@@ -272,11 +269,13 @@ class PMap(object):
             self.set(key, val)
 
         def set(self, key, val):
-            if len(self._buckets_evolver) < 0.67 * self._size:
-                self._reallocate(2 * len(self._buckets_evolver))
 
             kv = (key, val)
             index, bucket = PMap._get_bucket(self._buckets_evolver, key)
+
+            return self
+            if len(self._buckets_evolver) < 0.67 * self._size:
+                self._reallocate(2 * len(self._buckets_evolver))
             if bucket:
                 for k, v in bucket:
                     if k == key:
@@ -293,8 +292,6 @@ class PMap(object):
             else:
                 self._buckets_evolver[index] = [kv]
                 self._size += 1
-
-            return self
 
         def _reallocate(self, new_size):
             new_list = new_size * [None]
