@@ -15,7 +15,7 @@ _MISSING_VALUE = object()
 
 
 @six.add_metaclass(_PClassMeta)
-class PClass(CheckedType):
+class PClass():
     """
     A PClass is a python class with a fixed set of specified fields. PClasses are declared as python classes inheriting
     from PClass. It is defined the same way that PRecords are and behaves like a PRecord in all aspects except that it
