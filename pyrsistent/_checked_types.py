@@ -57,7 +57,6 @@ def _merge_invariant_results(result):
     data = []
     for verd, dat in result:
         if not verd:
-            verdict = False
             data.append(dat)
 
     return verdict, tuple(data)
@@ -301,8 +300,6 @@ class CheckedPSet(PSet, CheckedType):
             return super(CheckedPSet, cls).__new__(cls, initial)
 
         evolver = CheckedPSet.Evolver(cls, pset())
-        for e in initial:
-            evolver.add(e)
 
         return evolver.persistent()
 
