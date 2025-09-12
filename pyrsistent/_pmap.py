@@ -334,10 +334,6 @@ class PMap(object):
 
             if bucket:
                 new_bucket = [(k, v) for (k, v) in bucket if k != key]
-                if len(bucket) > len(new_bucket):
-                    self._buckets_evolver[index] = new_bucket if new_bucket else None
-                    self._size -= 1
-                    return self
 
             raise KeyError('{0}'.format(key))
 
